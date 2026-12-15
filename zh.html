@@ -31,6 +31,7 @@
 .home .download:hover{background:#123c31}.home p.devices{font-size:.9rem;margin-top:.8rem;color:#665240;font-weight:500}
 @media(max-width:920px){.home .hero{display:block}.home .rooms{margin-top:2rem}.home .hero h1{font-size:clamp(2.7rem,13vw,5rem)}}
 </style>
+<script defer src="metrics.js"></script>
 </head>
 <body><main class="home">
 <header><strong>Tiny Nook</strong><nav><a href="support.html#zh">玩家支持</a><a href="privacy.html#zh">隐私政策</a><a href="./" lang="en">English</a></nav></header>
@@ -42,5 +43,9 @@
 <p class="devices">免费下载 · iPhone 和 iPad · 含广告和内购</p></div>
 <div class="rooms"><img src="kitchen.jpg" alt="厨房关卡画面"><img src="terrace.jpg" alt="露台关卡中的分类箱和暂存格"></div>
 </div>
-<footer><nav><a href="mailto:maige_bieshu_2026@163.com">联系开发者</a><a href="support.html#zh">购买帮助</a></nav></footer>
+<aside hidden id="metrics" aria-label="统计设置">
+<p>是否允许我们通过 Google Analytics Cookie 统计访问量、来源及 App Store 按钮点击？你随时可以更改选择。 <a href="privacy.html#website-zh">网站隐私说明</a></p>
+<button type="button" value="yes">允许</button><button type="button" value="no">拒绝</button>
+</aside>
+<footer><nav><a href="mailto:maige_bieshu_2026@163.com">联系开发者</a><a href="support.html#zh">购买帮助</a><button hidden type="button" id="preferences">统计设置</button></nav></footer>
 </main></body></html>
