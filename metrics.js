@@ -2,6 +2,7 @@
   'use strict';
   const id = 'G-S1SP1HHJ3M';
   const key = 'tn_metrics_v1';
+  const br = document.documentElement.lang === 'pt-BR';
   const zh = document.documentElement.lang.startsWith('zh');
   const panel = document.querySelector('#metrics');
   const settings = document.querySelector('#preferences');
@@ -14,14 +15,15 @@
   const tag = params.get('utm_source');
   const source = sources.includes(tag) ? tag : known;
   const campaign = params.get('utm_campaign');
-  const landing = new URL(zh ? '/zh.html' : '/', location.origin);
+  const landing = new URL(br ? '/pt-br.html' : zh ? '/zh.html' : '/', location.origin);
   if (source) {
     landing.searchParams.set('utm_source', source);
     landing.searchParams.set('utm_medium', 'social');
     landing.searchParams.set('utm_campaign', ['study','poolside','kitchen','profile'].includes(campaign) ? campaign : 'organic');
   }
-  const language = document.querySelector('header a[lang]');
-  if (language && source) language.search = landing.search;
+  if (source) document.querySelectorAll('header a[lang]').forEach(link => {
+    link.search = landing.search;
+  });
   let allowed = false;
   let choice = null;
   try { choice = localStorage.getItem(key); } catch {}
@@ -69,7 +71,7 @@
   });
   function record(e) {
     if (!allowed || e.defaultPrevented) return;
-    const data = {send_to:id, site_language:zh ? 'zh' : 'en', channel:source || 'unknown'};
+    const data = {send_to:id, site_language:br ? 'pt-BR' : zh ? 'zh' : 'en', channel:source || 'unknown'};
     if (e.button === 0 && !e.ctrlKey && !e.metaKey && !e.altKey && !e.shiftKey) {
       let sent = false;
       const go = () => { if (!sent) { sent = true; location.assign(download.href); } };
