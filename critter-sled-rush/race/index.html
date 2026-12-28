@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<meta name="theme-color" content="#123762">
+<title>Friend race · Critter Sled Rush</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:linear-gradient(#10335f,#217eca 54%,#b7edff);font:16px/1.5 system-ui,sans-serif;color:#14385e;min-height:100svh;display:grid;place-items:center;padding:24px 16px}
+main{width:min(100%,420px);background:white;overflow:hidden;border-radius:32px;box-shadow:0 14px 44px #12356244;text-align:center}
+header{position:relative;isolation:isolate;background:linear-gradient(#0a5faa,#70dbff);color:white;padding:25px 0 85px}
+svg{position:absolute;bottom:0;width:100%;left:0;z-index:-1}
+strong{letter-spacing:2px;font-weight:850;font-size:14px}
+h1{font-size:26px;margin:20px 0 0;text-shadow:0 2px 3px #123a6180}
+output{display:block;font-size:62px;font-weight:950;color:#ffea76;letter-spacing:-2px;line-height:1.24;text-shadow:0 4px #17355b}
+section{padding:0 24px 22px}
+p{font-size:15px;color:#446482;margin:18px 0}
+a{color:#10578b;font-size:14px}
+.action{display:block;border-radius:18px;padding:14px 12px;text-decoration:none;background:#16365d;color:white;font-weight:750;font-size:18px}
+#open{background:#ffcf44;color:#163556;box-shadow:0 4px #d98a18}
+[hidden]{display:none}
+#help{margin-top:20px;display:inline-block}
+</style>
+</head>
+<body><main>
+<header><strong>CRITTER SLED RUSH</strong>
+<h1 id="title">Friend race</h1><output id="score"></output>
+<svg viewBox="0 0 420 110" aria-hidden="true">
+<circle cx="356" cy="42" r="28" fill="#ffefac"/>
+<path fill="#c5edff" d="M0 40L48 5 143 78 200 42 264 81 305 42 369 77 420 10V110H0Z"/>
+<path fill="#86c2e8" d="M48 5L64 50 48 41 55 77 143 78ZM200 42L221 92 264 81Z"/>
+<path fill="#fff" d="M0 56Q180 110 420 50V110H0Z"/>
+<path d="M60 100Q340 92 321 63" stroke="#72c6ed" stroke-width="3" stroke-dasharray="6 8" fill="none"/>
+<path d="M321 65V23" stroke="#11365d" stroke-width="4"/><path fill="#fb495f" d="M321 21L361 31 321 43Z"/>
+</svg></header>
+<section>
+<a class="action" id="open" hidden>Open challenge</a>
+<p id="hint">Open the original challenge link or scan the full code on the scorecard.</p>
+<a class="action" id="store" href="https://apps.apple.com/app/id6851526124">Download on the App Store</a>
+<a href="../" id="help">Game support</a>
+</section></main>
+<script>
+const zh=navigator.language.startsWith('zh')
+const byId=id=>document.getElementById(id)
+const key=location.hash.slice(1)
+const lengths=[3254,3254,3254,3254,3254,3733,3687,4027,3751,3475,4027,6629,3460,3254,3254,3475,6629,3460,4027,3475,3475,3751,4027,3254,3254,3254,4027,3475,3254,4027,3475,6629,3460,4027,3254,4027,3751,4027,3475,3751,3254,3687,3254,3748,3254,3751,3254,3687,4027,3460,3218,4027,3218,3218,3218]
+const [,stage,dist,look,sling,sled,rocket]=key.split('.').map(Number)
+const valid=/^1(?:\.[0-9]{1,5}){6}\.1000$/.test(key) && dist>0 && dist<=lengths[stage-1] &&
+  [0,1,2,3,32,33,34,35,36,37,38,39].includes(look) && sling>0 && sling<=41 && sled>0 && sled<=41 && rocket<=1
+if(zh){
+  document.documentElement.lang='zh-Hans'
+  document.title='好友挑战 · 小动物雪橇大冒险'
+  byId('title').textContent='好友挑战'
+  byId('hint').textContent='请打开好友发来的完整链接，或重新扫描成绩卡上的二维码。'
+  byId('store').textContent='前往 App Store 下载'
+  byId('help').textContent='游戏支持'
+}
+if(valid){
+  byId('title').textContent=zh?'第 '+stage+' 关 · 能超过我吗？':'Level '+stage+' · Can you beat me?'
+  byId('score').textContent=dist+(zh?' 米':' m')
+  const link=byId('open')
+  link.href='crittersledrush://race/'+key
+  link.textContent=zh?'打开游戏，接受挑战':'Open challenge'
+  link.hidden=false
+  byId('hint').textContent=zh?'需要 iPhone 版 1.2 或更新版本。安装或更新后，回到此页再点一次「打开游戏」。':'Requires version 1.2 or later on iPhone. After installing or updating, return here and tap Open challenge.'
+}
+addEventListener('hashchange',()=>location.reload())
+</script></body></html>
